@@ -2,8 +2,6 @@
  * file keeps its existing rules and the whole site moves to the family palette
  * in one place. New work should use the --h-* tokens directly. */
 :root {
-  color-scheme: light dark;
-
   --ink: var(--h-ink);
   --ink-muted: var(--h-ink-muted);
   /* Every --ink-soft use on this site is text — the copyright line, eyebrows,
@@ -47,26 +45,14 @@
   --font-sans: var(--h-font-ui);
   --font-read: var(--h-font-read);
   --font-mono: var(--h-font-mono);
-  /* Text on an accent fill. White holds on the light-mode accent at 5.11:1;
-   * on the brightened dark-mode accent it drops to 3.10:1, where the page ink
-   * gives 5.75:1 instead. */
+  /* Text on an accent fill. The kit is light-only, so there is one value. */
   --ink-on-accent: #ffffff;
 }
 
-/* Only --ink-on-accent still needs a per-theme swap: white holds on the
- * light-mode accent fill at 5.11:1, but on the brightened dark-mode accent it
- * is 3.10:1, where the page ink gives 5.75:1. The accent-as-text swap that used
- * to live here is --h-accent-ink in the kit now.
- *
- * Both selectors are needed: the media query covers viewers who have expressed
- * no preference, the attribute covers an explicit choice if this site grows the
- * toggle the family palette already supports. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --ink-on-accent: var(--h-page); }
-}
-
-:root[data-theme="dark"] { --ink-on-accent: var(--h-page); }
-
+/* Element defaults sit in a layer below the kit's components, so a bare
+ * `a` or `:focus-visible` rule here cannot restyle the shared masthead,
+ * buttons or chips. The order is fixed in BaseLayout's first <style>. */
+@layer base {
 * {
   box-sizing: border-box;
 }
@@ -153,6 +139,7 @@ th {
   color: var(--ink);
   font-weight: 650;
   white-space: nowrap;
+}
 }
 
 .container {
@@ -281,6 +268,9 @@ th {
 .prose p,
 .prose li {
   color: var(--ink-muted);
+  /* A run such as `a`/`b`/`c` has no place to break, and pushed the page
+   * sideways on a phone. */
+  overflow-wrap: anywhere;
 }
 
 .prose p {
