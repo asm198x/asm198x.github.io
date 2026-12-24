@@ -15,7 +15,7 @@
     "a11y": "node scripts/a11y-sweep.mjs"
   },
   "dependencies": {
-    "@asm198x/web": "0.4.96",
+    "@asm198x/web": "0.4.98",
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.2"
   },
